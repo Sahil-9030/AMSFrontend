@@ -1,0 +1,33 @@
+<div class="carrier-container">
+
+    <h2 class="title">Available Carriers</h2>
+  
+    <div class="carrier-list">
+  
+      <div
+        class="carrier-item"
+        *ngFor="let carrier of carriers"
+      >
+        <span class="carrier-name">
+          {{ carrier.carrierName }}
+        </span>
+  
+        <div class="carrier-actions">
+          <button class="btn add" (click)="addFlight(carrier.carrierId)">
+            Add Flight
+          </button>
+  
+          <button class="btn edit" (click)="editFlight(carrier.carrierId)">
+            Edit
+          </button>
+  
+          <button class="btn delete" (click)="deleteFlight(carrier.carrierId)">
+            Remove
+          </button>
+        </div>
+      </div>
+  
+    </div>
+  
+  </div>
+  

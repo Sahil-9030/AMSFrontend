@@ -1,0 +1,48 @@
+.flight-dropdown-container {
+    max-width: 700px;
+    margin: auto;
+  }
+  
+  .flight-card {
+    background: #1e293b;
+    color: white;
+    padding: 14px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: transform 0.2s;
+  }
+  
+  .flight-card:hover {
+    transform: scale(1.01);
+  }
+  
+  .flight-header {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 600;
+  }
+  
+  .flight-actions {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+  }
+  
+  button {
+    padding: 6px 14px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  button.edit {
+    background: #3b82f6;
+    color: white;
+  }
+  
+  button.delete {
+    background: #ef4444;
+    color: white;
+  }
+  

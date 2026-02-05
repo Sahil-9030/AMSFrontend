@@ -1,0 +1,61 @@
+.flight-list-container {
+    max-width: 800px;
+    margin: auto;
+  }
+  
+  .flight-card {
+    background: #1e1e2f;
+    color: #fff;
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    position: relative;
+    transition: transform 0.2s ease;
+  }
+  
+  .flight-card:hover {
+    transform: scale(1.02);
+  }
+  
+  .flight-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .route {
+    font-size: 18px;
+    font-weight: bold;
+  }
+  
+  .carrier-tag {
+    background: #28a745;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+  }
+  
+  .flight-body {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  
+  .flight-actions {
+    margin-top: 12px;
+    text-align: right;
+  }
+  
+  .schedule-btn {
+    background: #0d6efd;
+    border: none;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  
+  .schedule-btn:hover {
+    background: #084298;
+  }
+  

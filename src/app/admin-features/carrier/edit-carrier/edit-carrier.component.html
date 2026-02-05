@@ -1,0 +1,86 @@
+<!-- <app-admin-navbar></app-admin-navbar> -->
+<div class="flight-wrapper">
+  <div class="navbar">
+    <div class="logo">Admin</div>
+  </div>
+  <div class="form-container">
+    <h2>Edit Carrier</h2>
+
+    <!-- Standalone Search Bar -->
+    <!-- <div class="form-row">
+      <input type="number" [(ngModel)]="searchCarrierId" id="search-carrier-id"
+        placeholder="Enter Carrier ID to search" />
+      <button class="search-button" (click)="onSearch()">Search</button>
+    </div> -->
+
+    <div class="form-row">
+      <label for="carrier-name">Carrier ID:</label>
+      <input type="number" id="carrier-name" placeholder="Enter Carrier ID"  [(ngModel)]="carrier.carrierId"/>
+    </div>
+
+    <!-- Carrier Name -->
+    <div class="form-row">
+      <label for="carrier-name">Carrier Name:</label>
+      <input type="text" id="carrier-name" placeholder="Enter Carrier Name" [(ngModel)]="carrier.carrierName"/>
+    </div>
+
+    <!-- Refund Percentages -->
+    <div class="section-title">Refund Percentages</div>
+    <div class="form-subsection">
+      <div class="form-row">
+        <label>2 Days Before:</label>
+        <input type="number" placeholder="0 - 75%" [(ngModel)]="carrier.refund_percentage_for_cancellation_two_days_before_travel_date"/>
+      </div>
+      <div class="form-row">
+        <label>10 Days Before:</label>
+        <input type="number" placeholder="0 - 90%" [(ngModel)]="carrier.refund_percentage_for_cancellation_ten_days_before_travel_date"/>
+      </div>
+      <div class="form-row">
+        <label>20 Days Before:</label>
+        <input type="number" placeholder="0 - 95%" [(ngModel)]="carrier.refund_percentage_for_cancellation_twenty_days_before_travel_date"/>
+      </div>
+    </div>
+
+    <!-- User Discounts -->
+    <div class="section-title">User Discounts</div>
+    <div class="form-subsection">
+      <div class="form-row">
+        <label>Bulk Booking:</label>
+        <input type="number" placeholder="0 - 20%" [(ngModel)]="carrier.bulk_booking_discount"/>
+      </div>
+      <div class="form-row">
+        <label>Silver User:</label>
+        <input type="number" placeholder="0 - 5%" [(ngModel)]="carrier.silver_user_discount"/>
+      </div>
+      <div class="form-row">
+        <label>Gold User:</label>
+        <input type="number" placeholder="0 - 10%" [(ngModel)]="carrier.gold_user_discount"/>
+      </div>
+      <div class="form-row">
+        <label>Platinum User:</label>
+        <input type="number" placeholder="0 - 15%" [(ngModel)]="carrier.platinum_user_discount"/>
+      </div>
+    </div>
+
+    <!-- Advance Booking Discounts -->
+    <div class="section-title">Advance Booking Discounts</div>
+    <div class="form-subsection">
+      <div class="form-row">
+        <label>30 Days:</label>
+        <input type="number" placeholder="0 - 5%" [(ngModel)]="carrier.discount_percentage_thirty_days_advance_booking"/>
+      </div>
+      <div class="form-row">
+        <label>60 Days:</label>
+        <input type="number" placeholder="0 - 10%" [(ngModel)]="carrier.discount_percentage_sixty_days_advance_booking"/>
+      </div>
+      <div class="form-row">
+        <label>90 Days:</label>
+        <input type="number" placeholder="0 - 15%" [(ngModel)]="carrier.discount_percentage_nintey_days_advance_booking"/>
+      </div>
+    </div>
+
+    <!-- Save Button -->
+    <div class="button-container">
+      <button class="save-button" (click)="onSave()">Save</button>
+    </div>
+  </div>

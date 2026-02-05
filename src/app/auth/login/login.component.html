@@ -1,0 +1,40 @@
+<div class="container">
+        
+    <div class="Login-form">
+      <h1>User Login</h1>
+    <form (ngSubmit)="onSubmit()" #adminLoginForm="ngForm">  
+      Email: <br />
+      <input
+        type="text"
+        class="input-field"
+        name="email"
+        placeholder="Email"
+        [(ngModel)]="email"
+        (click) = "onClick()"
+        required
+      /><br />
+      Password: <br />
+      <input
+        type="password"
+        class="input-field"
+        name="password"
+        placeholder="Password"
+        [(ngModel)]="password"
+         (click) = "onClick()"
+        required
+      /><br />
+      <div style="color: rgb(255, 0, 0); font-weight: bold;">{{message}}</div><br />
+  
+      <input
+        type="submit"
+        class="input-field-submit"
+        value="Login"
+      /><br /><br />
+    </form>
+
+    <a href="/register" style="display: flex;"> Don't have account ? Register here
+    </a>
+  </div>
+
+</div>
+

@@ -1,0 +1,52 @@
+<app-admin-navbar></app-admin-navbar>
+
+<div class="dashboard-container">
+
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+    <h2 class="logo">Airline Admin</h2>
+    
+    
+    <nav>
+    <p class="section">Flights</p>
+    <a routerLink="flights/add">Add Flight</a>
+    <a routerLink="flights/view">View Flights</a>
+    <a routerLink="flights/delete">Delete Flight</a>
+    
+    
+    <p class="section">Schedule</p>
+    <a routerLink="schedule/add">Add Schedule</a>
+    <a routerLink="schedule/view">View Schedule</a>
+    
+    
+    <p class="section">Carrier</p>
+    <a routerLink="carrier/add">Add Carrier</a>
+    <a routerLink="carrier/view">View Carriers</a>
+    <a routerLink="carrier/edit">Edit Carrier</a>
+    <a routerLink="carrier/delete">Delete Carrier</a>
+    
+    
+    <p class="section">Customers</p>
+    <a routerLink="customers">View Customers</a>
+    </nav>
+    </aside>
+    
+    
+    <!-- Main Content -->
+    <div class="main">
+    
+    
+    <!-- Top Navbar -->
+    <header class="topbar"></header>
+    
+    
+    <!-- Dynamic Content -->
+    <section class="content">
+    <router-outlet></router-outlet>
+    </section>
+    
+    
+    </div>
+    </div>
+<!-- <app-footer></app-footer> -->

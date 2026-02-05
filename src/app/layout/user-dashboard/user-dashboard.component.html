@@ -1,0 +1,94 @@
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <h2 class="logo">AMS</h2>
+  
+      <nav>
+        <a (click)="onHome()">Home</a>
+        <a (click)="onProfile()">My Profile</a>
+        <a (click)="onMyTrip()">My Trips ✈️</a>
+        <a (click)="onLogout()" class="logout">Logout</a>
+      </nav>
+    </aside>
+  
+    <!-- Main Section -->
+    <div class="main">
+  
+      <!-- Top Navbar -->
+      <header class="topbar">
+        <p>Welcome!! {{ user.username }}</p>
+      </header>
+  
+      <!-- Content -->
+      <section class="content">
+  
+        <!-- Home -->
+        <div *ngIf="placeHolder === 0" class="home">
+          <h1>Welcome to Airline Management System</h1>
+        </div>
+  
+        <!-- Profile -->
+        <div *ngIf="placeHolder === 1" class="profile">
+  
+          <h2>My Profile</h2>
+  
+          <form #userProfileForm="ngForm">
+            <div class="form-grid">
+  
+              <input [disabled]="!isEditable" placeholder="Name"
+                [(ngModel)]="user.username" [ngModelOptions]="{standalone:true}">
+  
+              <input [disabled]="!isEditable" placeholder="Zip Code"
+                type="number" [(ngModel)]="user.zip_code" name="zip">
+  
+              <input [disabled]="!isEditable" placeholder="DOB"
+                [(ngModel)]="user.dob" [ngModelOptions]="{standalone:true}">
+  
+              <input [disabled]="!isEditable" placeholder="Phone"
+                type="number" [(ngModel)]="user.phone" name="phone">
+  
+              <input [disabled]="!isEditable" placeholder="Email"
+                [(ngModel)]="user.email" name="email">
+  
+              <input [disabled]="!isEditable" placeholder="Address 1"
+                [(ngModel)]="user.address1" name="address1">
+  
+              <input [disabled]="!isEditable" placeholder="Address 2"
+                [(ngModel)]="user.address2" name="address2">
+  
+              <input [disabled]="!isEditable" placeholder="City"
+                [(ngModel)]="user.city" name="city">
+  
+              <input [disabled]="!isEditable" placeholder="State"
+                [(ngModel)]="user.state" name="state">
+  
+              <input [disabled]="!isEditable" placeholder="Country"
+                [(ngModel)]="user.country" name="country">
+  
+            </div>
+  
+            <div class="actions">
+              <button type="button" (click)="onEdit()">Edit</button>
+              <button type="button" (click)="onSave()">Save</button>
+            </div>
+  
+          </form>
+        </div>
+  
+        <!-- Trips -->
+        <div *ngIf="placeHolder === 2" class="trips">
+  
+          <marquee scrollamount="14">✈ Fly High with AMS ✈</marquee>
+  
+          <div class="trip-actions">
+            <button (click)="goToFlightBooking()">Book a Flight</button>
+            <button (click)="goToUserBookings()">View Bookings</button>
+          </div>
+  
+        </div>
+  
+      </section>
+    </div>
+  </div>
+  

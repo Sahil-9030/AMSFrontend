@@ -1,0 +1,31 @@
+<div class="flight-dropdown-container">
+
+    <h2>✈️ Available Flights</h2>
+  
+    <div
+      class="flight-card"
+      *ngFor="let flight of flights"
+      (click)="toggleFlight(flight.flightId)"
+    >
+      <div class="flight-header">
+        <span>{{ flight.flightId }}</span>
+        <span>{{flight.carrierName}}</span>
+        <small>{{ flight.origin }} → {{ flight.destination }}</small>
+      </div>
+  
+      <div
+        class="flight-actions"
+        *ngIf="expandedFlightId === flight.flightId"
+      >
+        <button class="edit" (click)="editFlight(flight.flightId); $event.stopPropagation()">
+          Edit Flight
+        </button>
+  
+        <button class="delete" (click)="deleteFlight(flight.flightId); $event.stopPropagation()">
+          Delete
+        </button>
+      </div>
+    </div>
+  
+  </div>
+  

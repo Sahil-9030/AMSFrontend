@@ -1,0 +1,37 @@
+<div class="flight-list-container">
+
+    <div 
+      class="flight-card"
+      *ngFor="let flight of flights"
+      (mouseenter)="hoveredFlightId = flight.flightId"
+      (mouseleave)="hoveredFlightId = null"
+    >
+  
+      <!-- HEADER -->
+      <div class="flight-header">
+        <span class="route">
+          {{ flight.origin }} ✈ {{ flight.destination }}
+        </span>
+  
+        <!-- CARRIER TAG -->
+        <span class="carrier-tag">
+          {{ flight.carrierName }}
+        </span>
+      </div>
+  
+      <!-- BODY -->
+      <div class="flight-body">
+        <p>Airfare: ₹{{ flight.airfare }}</p>
+      </div>
+  
+      <!-- ACTIONS -->
+      <div class="flight-actions" *ngIf="hoveredFlightId === flight.flightId">
+        <button class="schedule-btn" (click)="scheduleFlight(flight.flightId)">
+          Schedule
+        </button>
+      </div>
+  
+    </div>
+  
+  </div>
+  

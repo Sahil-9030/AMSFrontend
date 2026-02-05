@@ -1,0 +1,40 @@
+<div class="schedule-container">
+    <h2>Schedule Flight</h2>
+  
+    <form (ngSubmit)="submitSchedule()" #scheduleForm="ngForm">
+  
+      <!-- Flight ID (Auto Filled) -->
+      <div class="form-group">
+        <label>Flight ID</label>
+        <input
+          type="number"
+          class="form-control"
+          [(ngModel)]="schedule.flightId"
+          name="flightId"
+          readonly
+        />
+      </div>
+  
+      <!-- Date of Travel -->
+      <div class="form-group">
+        <label>Date of Travel</label>
+        <input
+          type="date"
+          class="form-control"
+          [(ngModel)]="schedule.dateOfTravel"
+          name="dateOfTravel"
+          required
+        />
+      </div>      
+  
+      <button
+        type="submit"
+        class="btn-submit"
+        [disabled]="!scheduleForm.valid"
+      >
+        Schedule Flight
+      </button>
+  
+    </form>
+  </div>
+  

@@ -1,0 +1,54 @@
+<div class="schedule-wrapper">
+
+  <div class="navbar">
+    <div class="logo">Admin</div>
+  </div>
+
+  <h2 class="title">Scheduled Flights</h2>
+
+  <div *ngIf="flightschedules.length > 0; else noSchedules">
+
+    <div
+      class="schedule-card"
+      *ngFor="let schedule of flightschedules"
+    >
+      <!-- HEADER -->
+      <div class="schedule-header">
+        <div>
+          <strong>Schedule ID:</strong> {{ schedule.flightScheduleId }}
+        </div>
+        <div>
+          <strong>Flight ID:</strong> {{ schedule.flightId }}
+        </div>
+        <div class="date">
+          {{ schedule.dateOfTravel | date:'mediumDate' }}
+        </div>
+      </div>
+
+      <!-- DETAILS (DROPDOWN) -->
+      <div class="schedule-details">
+        <div class="badge business">
+          Business: {{ schedule.businessClassBookedCount }}
+        </div>
+        <div class="badge economy">
+          Economy: {{ schedule.economyClassBookedCount }}
+        </div>
+        <div class="badge executive">
+          Executive: {{ schedule.executiveClassBookedCount }}
+        </div>
+        <div class=" badge carrier">
+          {{ schedule.carrierName }}
+       </div>
+
+      </div>
+
+      
+    </div>
+
+  </div>
+
+  <ng-template #noSchedules>
+    <p class="no-data">No flight schedules available.</p>
+  </ng-template>
+
+</div>

@@ -1,0 +1,32 @@
+<div class="container">
+    <h2>Carriers</h2>
+  
+    <table *ngIf="carriers.length > 0">
+      <thead>
+        <tr>
+          <th>Carrier ID</th>
+          <th>Carrier Name</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+  
+      <tbody>
+        <tr *ngFor="let carrier of carriers">
+          <td>{{ carrier.carrierId }}</td>
+          <td>{{ carrier.carrierName }}</td>
+          <td style="display: flex; gap: 20px;">
+            <button (click)="editCarrier(carrier.carrierId)">
+              Edit
+            </button>
+
+            <button (click)="deleteCarrier(carrier.carrierId)">
+              Delete
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+    <p *ngIf="carriers.length === 0">No carriers found.</p>
+  </div>
+  
